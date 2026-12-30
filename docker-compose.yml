@@ -1,0 +1,19 @@
+# UI container only. The platform API comes from ch26-platform-api (host port 19026)
+# and must be running first: start that stack, then `docker compose up --build` here.
+# The Postgres/pgvector database belongs to ch26 as well; this file does not start it.
+services:
+  ui:
+    build: .
+    image: ch30-agent-studio-ui:local
+    ports:
+      - "19030:19030"
+    environment:
+      API_PROXY_TARGET: http://host.docker.internal:19026
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:19030/"]
+      interval: 15s
+      timeout: 5s
+      retries: 5

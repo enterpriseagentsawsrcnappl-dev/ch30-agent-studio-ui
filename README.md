@@ -212,3 +212,11 @@ The UI port is fixed at 19030 in `vite.config.ts`, `package.json` (`preview` scr
 - `src/pages/`: workspace, knowledge, admin, learn and developer pages
 - `src/content/`: synthetic glossary, About, tools, code explainer and quiz content
 - `docs/`: Mermaid diagrams (architecture, request flow, agentic flow, MCP invocations)
+
+## Screenshots
+
+**Compose verification (31 Dec 2026):** `docker compose up --build` started the UI container and `GET /` returned HTTP 200. The API it calls (ch26) runs separately on port 19026.
+
+![Agent Studio sign-in page](docs/screenshots/ui.png)
+
+Agent Studio sign-in page, captured from the running docker compose stack.
